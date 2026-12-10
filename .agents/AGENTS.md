@@ -122,6 +122,14 @@ the package source provides. protonvpn-app is deliberately unprovisioned
 Use scoped commits (`<scope>: <description>`, e.g. `kitty: ...`, `bspwm:
 ...`), not conventional-commit prefixes. No `Co-Authored-By` trailers.
 
+Agents commit here only when the owner asks, and never from a machine whose
+git identity is not on the `identity-guard.sh` allowlist (a work machine, for
+example). The pre-commit hook refuses those commits by design. On such a
+machine, leave the changes uncommitted, name the worktree and branch in your
+report, and let the owner commit under their own identity. Do not get around
+the hook with `--no-verify`, `git -c core.hooksPath=`, or by changing
+`user.email` to pass it.
+
 ## Machine-local overlay seams
 
 Each config sources an untracked sidecar **last**, behind an existence
