@@ -117,7 +117,7 @@ done
 # AGENTS.md reads the local instructions from ~/.agents; a copy that exists
 # only under ~/.claude is never loaded until ./install links it across.
 if [ -e "$HOME/.claude/AGENTS.local.md" ] && [ ! -e "$HOME/.agents/AGENTS.local.md" ]; then
-  bad '~/.claude/AGENTS.local.md is not reachable at ~/.agents/AGENTS.local.md (run ./install)'
+  bad "AGENTS.local.md exists under ~/.claude but not under ~/.agents (run ./install)"
 fi
 if [ -f "$HOME/.gitconfig" ] && ! git config --global --includes user.email >/dev/null 2>&1; then
   bad "git has no user.email; ~/.gitconfig.local should set [user]"
