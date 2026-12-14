@@ -74,7 +74,7 @@ guidance) with this file (guidance for editing this repo).
 ## Supply-chain / version-pinning policy
 
 Every tool fetched from an upstream release - nvm, uv, glab, lazygit,
-starship, fzf, lsd, kitty, neovim, go, and the Nerd Fonts
+starship, fzf, lsd, kitty, neovim, go, codex, and the Nerd Fonts
 (JetBrainsMono, Iosevka, FantasqueSansMono) - names an exact version (no
 fetch-latest) and is verified against a recorded sha256 before installing
 (helpers live in `lib/provision-lib.sh`; pins live in the module that
