@@ -75,6 +75,12 @@ Modules:
   `desktop-session-log`. These stay together because sxhkd's hotkeys and
   polybar's toggle scripts reference bspwm's installed paths directly.
 - `wacom` - one tablet's `xsetwacom` mapping; per-host.
+- `herdr` - optional Herdr app config: keys, settings, two layouts, and a
+  `paste-image` mod with its `herdr-paste-next` / `herdr-paste-reset`
+  helpers in `~/.local/bin`. No role lists it; select it alongside one:
+  `./install --roles workstation,herdr`. The helpers put text on the X11
+  clipboard with `xclip`, which the `x11` module installs; on any other
+  setup install `xclip` yourself.
 - `obsidian` - a starter pack for new Obsidian vaults (settings, vimrc,
   folder layout, `AGENTS.md`, `Home.md`). A hand-run module: no role lists
   it; run `modules/obsidian/seed-vault <vault-path>`. Seeded vaults own
