@@ -15,4 +15,4 @@ Use scoped commits (<https://scopedcommits.com>), the style used by Linux, Git, 
 
 # Local instructions
 
-Read @~/.claude/AGENTS.local.md
+Read @~/.agents/AGENTS.local.md

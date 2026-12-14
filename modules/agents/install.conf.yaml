@@ -18,3 +18,13 @@
     ~/.claude/skills/vault: skills/vault
     ~/.agents/skills/living-codebase-map: skills/living-codebase-map
     ~/.claude/skills/living-codebase-map: skills/living-codebase-map
+
+# AGENTS.md reads ~/.agents/AGENTS.local.md. A machine that still keeps its
+# local instructions under ~/.claude gets a link to them, so they keep
+# loading; the file itself is left where its owner put it.
+- shell:
+    - command: >-
+        [ -e "$HOME/.agents/AGENTS.local.md" ] || [ -L "$HOME/.agents/AGENTS.local.md" ]
+        || [ ! -e "$HOME/.claude/AGENTS.local.md" ]
+        || ln -s "$HOME/.claude/AGENTS.local.md" "$HOME/.agents/AGENTS.local.md"
+      description: link local agent instructions kept under ~/.claude into ~/.agents

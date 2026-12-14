@@ -1,0 +1,34 @@
+#!/bin/sh
+# Paste the newest screenshot as the next numbered image for the Cursor agent.
+#
+# Prints the text to type into the agent, e.g. "[Image #3] /tmp/herdr-paste-3.png".
+# The counter cycles 1..MAX and wraps back to 1. herdr-paste-reset (run from the
+# agent's beforeSubmitPrompt hook) sets it back to 0 after each message.
+#
+# Env overrides: HERDR_SHOT_DIR, HERDR_PASTE_DIR, HERDR_PASTE_MAX.
+
+shot_dir="${HERDR_SHOT_DIR:-$HOME/Pictures/Screenshots}"
+paste_dir="${HERDR_PASTE_DIR:-/tmp}"
+max="${HERDR_PASTE_MAX:-100}"
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/herdr-paste"
+counter="$state_dir/count"
+
+mkdir -p "$state_dir" || exit 1
+
+n=$(cat "$counter" 2>/dev/null)
+case "$n" in ''|*[!0-9]*) n=0 ;; esac
+
+n=$((n + 1))
+[ "$n" -gt "$max" ] && n=1
+printf '%s\n' "$n" >"$counter"
+
+newest=$(ls -t "$shot_dir"/*.png 2>/dev/null | head -n 1)
+[ -n "$newest" ] || { echo "herdr-paste-next: no screenshot in $shot_dir" >&2; exit 1; }
+
+out="$paste_dir/herdr-paste-$n.png"
+cp -f "$newest" "$out.tmp" && mv -f "$out.tmp" "$out" || exit 1
+
+text=$(printf '[Image #%s] %s' "$n" "$out")
+# Put the reference on the clipboard as plain text, so ctrl-shift-v pastes it.
+printf '%s' "$text" | xclip -selection clipboard -i 2>/dev/null || exit 1
+printf '%s\n' "$text"

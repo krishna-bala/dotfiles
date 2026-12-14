@@ -24,7 +24,7 @@ pinned tool is at or above its pin, and which overlay seams are present.
 | Role | What it is | Modules |
 |---|---|---|
 | `server` | a headless box reached over ssh | cli-tools bash git tmux starship nvim agents |
-| `workstation` | a machine someone sits at, any desktop | server + kitty bazel node go |
+| `workstation` | a machine someone sits at, any desktop | server + kitty bazel node go codex |
 | `desktop` | a workstation running this repo's bspwm/X11 stack | workstation + x11 |
 
 Roles nest (`roles/workstation` starts with `@server`). Modules outside any
@@ -62,6 +62,9 @@ Modules:
 - `nvim` - neovim plus the rust toolchain and tree-sitter CLI its config
   (a separate repo) builds with.
 - `node`, `go`, `bazel` - language toolchains and completions.
+- `codex` - standalone Codex CLI in `~/.local/bin`, independent of npm.
+  Run `./modules/codex/provision.sh` to provision just the CLI. Shared
+  instructions remain in `agents`; provider configuration stays local.
 - `kitty` - the terminal emulator and its font. Client-side: not on servers.
 - `agents` - shared instructions and skills exposed through `~/.agents/`,
   with `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, and individual
@@ -72,6 +75,12 @@ Modules:
   `desktop-session-log`. These stay together because sxhkd's hotkeys and
   polybar's toggle scripts reference bspwm's installed paths directly.
 - `wacom` - one tablet's `xsetwacom` mapping; per-host.
+- `herdr` - optional Herdr app config: keys, settings, two layouts, and a
+  `paste-image` mod with its `herdr-paste-next` / `herdr-paste-reset`
+  helpers in `~/.local/bin`. No role lists it; select it alongside one:
+  `./install --roles workstation,herdr`. The helpers put text on the X11
+  clipboard with `xclip`, which the `x11` module installs; on any other
+  setup install `xclip` yourself.
 - `obsidian` - a starter pack for new Obsidian vaults (settings, vimrc,
   folder layout, `AGENTS.md`, `Home.md`). A hand-run module: no role lists
   it; run `modules/obsidian/seed-vault <vault-path>`. Seeded vaults own
