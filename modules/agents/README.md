@@ -60,6 +60,8 @@ directories. Shared authored context is not a merge of native memory stores.
 
 Machine-local overrides and rules may live in `~/.agents/` with links from
 the native application paths. They are outside this public repository.
+The shared `AGENTS.md` ends by reading `~/.agents/AGENTS.local.md`, the one
+machine-local instruction file every harness is pointed at; absent is fine.
 The portable `vault` skill is a lightweight entry point installed from this
 module. It selects the vault and follows its `AGENTS.md` and relevant references.
 Each vault owns its capture destinations and workflows. The former daily-journal
