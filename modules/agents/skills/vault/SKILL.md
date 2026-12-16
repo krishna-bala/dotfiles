@@ -1,10 +1,20 @@
 ---
 name: vault
-description: Open a selected Obsidian vault, find or resume context, and help record reflections, ideas, todos, or project updates using that vault's own guidance. Use for conversational context dumps and work, personal, or server-vault requests.
+description: Use for Obsidian context dumps, meeting intake, daily catch-up, handoffs and project or personal notes. Resolve the intended vault and its laptop or server routing before reading or saving.
 ---
 
-1. Resolve the target vault from the owner's request, established context, or current directory. An explicit target takes precedence. Ask if the vault or remote access is unclear; never substitute another vault.
-2. Check this machine's local agent instructions, if it has any, for a routing rule specific to this vault. If it specifies `vault path` and `vault exec`, resolve the local read path with the former and run edits and Git operations through the latter. Never assume a local checkout is writable or authoritative. If routing fails, stop rather than substituting another copy.
-3. Read its `AGENTS.md` and applicable nested instructions, then open only the referenced guidance relevant to the request. If it has no `AGENTS.md`, consult its existing entry point or conventions and clarify missing guidance.
-4. Follow that vault's workflow for listening, reflection, organization, and recording. Use existing destinations; ask when intent or destination is unclear and before introducing a new section or workflow. Keep vaults separate unless the owner requests otherwise.
-5. Report what was saved and where, or what remains unsaved. If a routed write succeeded but its cache refresh failed, retry the refresh only. Do not infer synchronization, backup, or publication from a note edit.
+# Obsidian vault
+
+Use the explicit target, established context or working directory. Keep vaults separate. Ask if ambiguous. Read local agent instructions for this machine and apply only the route assigned to this vault. A path that looks like a checkout may be a replica.
+
+## Resolve access
+
+Read the vault's root and applicable nested instructions. For a local vault, work directly in the designated checkout. If machine-specific guidance defines a route, use it for reads, edits and version control. Check freshness before relying on a replica and keep writes on the authoritative host.
+
+If the route fails, label cached information as stale and keep drafts outside the vault. After a disconnect inspect the authoritative copy before retrying. If only synchronization failed, retry synchronization alone.
+
+## Review and save
+
+Follow the selected vault's conventions and existing destinations. For a catch-up start at the last reviewed boundary. Distinguish automated collection from review, mark missing coverage and record new decisions with evidence and open questions. Ask before introducing a new section or workflow. Saving a note never authorizes sending its contents elsewhere.
+
+Report saved paths and any remaining work. Distinguish a local edit, a landed change, a refreshed replica and a remote backup. Claim only the stages verified.
