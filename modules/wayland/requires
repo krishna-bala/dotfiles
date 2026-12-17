@@ -1,0 +1,4 @@
+# umbriel's Mod+Return spawns kitty
+kitty
+# bin/umbriel-tab-nav parses `umbriel windows --json` with jq
+cli-tools
