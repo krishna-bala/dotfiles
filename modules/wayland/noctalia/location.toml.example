@@ -1,0 +1,6 @@
+# Copy to ~/.config/noctalia/location.toml and fill in. That file is
+# machine-local and deliberately not tracked: this repo is public.
+# Noctalia merges every *.toml in its config folder.
+[location]
+latitude  = 0.0
+longitude = 0.0

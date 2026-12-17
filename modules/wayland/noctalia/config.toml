@@ -368,6 +368,8 @@ temperature_night    = 4000         # Kelvin
 [location]
 auto_locate      = false             # resolve coordinates from IP when true
 address          = ""                # e.g. "Toronto, ON"; geocoded when auto_locate = false
+# latitude and longitude live in ~/.config/noctalia/location.toml, which is
+# machine-local and not tracked (see location.toml.example in the dotfiles).
 # custom_schedule = true    # schedule day/night from the times below instead of coordinates
 # sunset         = "20:30"           # HH:MM, night start
 # sunrise        = "07:30"           # HH:MM, day start
