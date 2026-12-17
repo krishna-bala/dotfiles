@@ -1,0 +1,31 @@
+#!/bin/sh
+# Toggle a screen recording. First press starts, the same key again stops.
+#   screenrec          the focused monitor
+#   screenrec region   a region dragged with slurp
+# Recordings go to ~/Videos/Screencasts.
+set -eu
+dir="$HOME/Videos/Screencasts"
+
+if pgrep -x wf-recorder >/dev/null; then
+    pkill -INT -x wf-recorder
+    notify-send -a "Screen recording" "Recording saved" "$dir"
+    exit 0
+fi
+
+for tool in wf-recorder slurp; do
+    if ! command -v "$tool" >/dev/null; then
+        notify-send -u critical -a "Screen recording" "Can't record" "Install it with: sudo apt install wf-recorder slurp"
+        exit 1
+    fi
+done
+
+mkdir -p "$dir"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4"
+if [ "${1:-}" = region ]; then
+    geometry=$(slurp) || exit 0   # Escape cancels
+    set -- -g "$geometry"
+else
+    set --
+fi
+notify-send -a "Screen recording" "Recording" "Press the same key again to stop"
+exec wf-recorder "$@" -f "$file"

@@ -14,3 +14,4 @@
     ~/.config/umbriel/config.toml: umbriel/config.toml
     ~/.config/noctalia/config.toml: noctalia/config.toml
     ~/.local/bin/umbriel-tab-nav: bin/umbriel-tab-nav
+    ~/.local/bin/screenrec: bin/screenrec
