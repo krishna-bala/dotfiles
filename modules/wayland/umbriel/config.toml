@@ -1,0 +1,173 @@
+[general]
+autostart = ["noctalia"]
+
+[appearance.blur]
+radius = 3
+
+[input.keyboard]
+numlock_toggle = true
+options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
+
+[keybinds]
+
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+slash" = { action = "spawn noctalia msg panel-toggle soul/umbriel-keybinds:panel", repeat = false }  # searchable keybinds (Noctalia plugin)
+"Mod+Shift+slash" = { action = "cheatsheet-toggle", repeat = false }  # Umbriel's quick cheatsheet
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }  # Noctalia settings
+"Mod+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }  # night light schedule on/off
+"Mod+Shift+N" = { action = "spawn noctalia msg nightlight-force-toggle", repeat = false }  # force night light now
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }  # region, as on bspwm
+"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }  # focused monitor
+"Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }  # every monitor
+"Mod+backslash" = { action = "workspace-set-layout toggle dwindle scrolling", repeat = false }  # switch this workspace's layout
+"Mod+O" = { action = "overview-toggle", repeat = false }  # workspace overview
+"Mod+Escape" = "session-quit"
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up 1%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down 1%", allow_when_locked = true }
+"Shift+XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up 5%", allow_when_locked = true }
+"Shift+XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down 5%", allow_when_locked = true }
+
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = { action = "spawn umbriel-tab-nav focus down" }  # tab-aware
+"Mod+Up" = { action = "spawn umbriel-tab-nav focus up" }  # tab-aware
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = { action = "spawn umbriel-tab-nav focus down" }  # tab-aware
+"Mod+K" = { action = "spawn umbriel-tab-nav focus up" }  # tab-aware
+"Mod+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = { action = "spawn umbriel-tab-nav move down" }  # tab-aware
+"Mod+Shift+Up" = { action = "spawn umbriel-tab-nav move up" }  # tab-aware
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"   # vim-style, same as the arrows
+"Mod+Shift+J" = { action = "spawn umbriel-tab-nav move down" }  # tab-aware
+"Mod+Shift+K" = { action = "spawn umbriel-tab-nav move up" }  # tab-aware
+"Mod+Shift+L" = "column-move-right"
+
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+bracketleft" = "window-consume-or-expel-left"    # into the left column, or split out of this one
+"Mod+bracketright" = "window-consume-or-expel-right"
+"Mod+W" = { action = "window-close", repeat = false }
+"Mod+Period" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+S" = "scratchpad-toggle"
+"Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }  # send to / take back from the scratchpad
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }  # launcher, as rofi on bspwm
+"Mod+Tab" = "scratchpad-focus-next"
+
+[layout]
+mode = "dwindle"                     # "scrolling", "dwindle", "master", or "stacking".
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1100, height = 720 }   # Noctalia settings
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[hot_corners.top_left]
+enabled = true
+action = "overview-open"
+
+[appearance]
+corner_radius = 16 # 0 = square; 10 is the default
+border_width = 4   # outline around each window
+
+# Translucent apps, carried over from picom on bspwm (kitty 90%, Obsidian 85%).
+# Blur behind them comes from the blur = true rule above.
+[[window_rule]]
+match.app_id = "^kitty$"
+opacity = 0.90
+
+[[window_rule]]
+match.app_id = "^obsidian$"
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^(com\\.anthropic\\.Claude|[Cc]hat[Gg][Pp][Tt]|com\\.openai\\..*)$"
+opacity = 0.90
+
+# Laptop screen: 1.25x, close to bspwm's Xft.dpi 124
+[output.eDP-1]
+scale = 1.25

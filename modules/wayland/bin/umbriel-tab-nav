@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Make Super+J/K (and Shift+J/K) tab-aware in Umbriel.
+# Inside a tab group, step through the tabs; at the first/last tab (or outside
+# a group) fall through to the normal window/workspace action.
+# Usage: umbriel-tab-nav focus|move down|up
+set -euo pipefail
+mode=$1 dir=$2
+
+case "$mode:$dir" in
+  focus:down) tab=column-focus-tab-next     ; fallback=window-focus-or-workspace-down ;;
+  focus:up)   tab=column-focus-tab-previous ; fallback=window-focus-or-workspace-up ;;
+  move:down)  tab=column-move-tab-next      ; fallback=window-move-or-workspace-down ;;
+  move:up)    tab=column-move-tab-previous  ; fallback=window-move-or-workspace-up ;;
+  *) echo "usage: $0 focus|move down|up" >&2; exit 2 ;;
+esac
+
+# Tab count of the focused window's group: the run of tabbed windows in the
+# same column whose tab_index counts up from 0 at row (row - tab_index).
+read -r idx count < <(umbriel windows --json | jq -r '
+  (map(select(.active)) | first) as $f   # "focused" is per workspace; "active" is the real focus
+  | if $f == null or ($f.tabbed | not) or $f.floating then "-1 0"
+    else
+      ($f.row - $f.tab_index) as $start
+      | [ .[] | select(.workspace == $f.workspace and .column == $f.column
+                       and .tabbed and .floating == false and .row >= $start
+                       and .tab_index == .row - $start) ] | length
+      | "\($f.tab_index) \(.)"
+    end')
+
+inside=false
+if (( idx >= 0 )); then
+  if [[ $dir == down ]]; then (( idx < count - 1 )) && inside=true
+  else (( idx > 0 )) && inside=true; fi
+fi
+if $inside; then
+  exec umbriel msg "$tab"
+fi
+exec umbriel msg "$fallback"
