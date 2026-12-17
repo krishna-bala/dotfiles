@@ -104,7 +104,7 @@ options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
 "Mod+Tab" = "scratchpad-focus-next"
 
 [layout]
-mode = "dwindle"                     # "scrolling", "dwindle", "master", or "stacking".
+mode = "scrolling"                   # "scrolling", "dwindle", "master", or "stacking".
 
 [layout.scrolling]
 default_extent_fraction = 0.5
