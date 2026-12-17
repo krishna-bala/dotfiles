@@ -16,7 +16,8 @@ options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
 "Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }  # Noctalia settings
 "Mod+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }  # night light schedule on/off
 "Mod+Shift+N" = { action = "spawn noctalia msg nightlight-force-toggle", repeat = false }  # force night light now
-"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }  # region, as on bspwm
+"Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }  # focused window
+"Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }  # region
 "Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }  # focused monitor
 "Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }  # every monitor
 "Mod+backslash" = { action = "workspace-set-layout toggle dwindle scrolling", repeat = false }  # switch this workspace's layout
