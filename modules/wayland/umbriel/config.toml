@@ -22,7 +22,7 @@ options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
 "Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }  # every monitor
 "Ctrl+Print" = { action = "spawn screenrec", repeat = false }  # start/stop recording the focused monitor
 "Ctrl+Shift+Print" = { action = "spawn screenrec region", repeat = false }  # start/stop recording a region
-"Mod+backslash" = { action = "workspace-set-layout toggle dwindle scrolling", repeat = false }  # switch this workspace's layout
+"Mod+backslash" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }  # cycle this workspace's layout: scrolling, dwindle, stacking
 "Mod+O" = { action = "overview-toggle", repeat = false }  # workspace overview
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
