@@ -24,6 +24,8 @@ options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
 "Ctrl+Shift+Print" = { action = "spawn screenrec region", repeat = false }  # start/stop recording a region
 "Mod+backslash" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }  # cycle this workspace's layout: scrolling, dwindle, stacking
 "Mod+O" = { action = "overview-toggle", repeat = false }  # workspace overview
+"Alt+Tab" = "window-focus-next"            # next window in layout order (Umbriel has no recent-first switcher)
+"Alt+Shift+Tab" = "window-focus-previous"
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
