@@ -1,7 +1,8 @@
 # dotfiles
 
 Personal dotfiles for four kinds of machine - a headless server, a
-workstation, and a workstation running a bspwm-based X11 desktop - installed
+workstation, a workstation running a bspwm-based X11 desktop, and one
+running the Umbriel/Noctalia Wayland desktop - installed
 via [Dotbot](https://github.com/anishathalye/dotbot) one module at a time.
 A machine picks a **role**; a role is a list of **modules**; a module is
 one tool's config plus the provisioning that makes it work.
@@ -26,6 +27,7 @@ pinned tool is at or above its pin, and which overlay seams are present.
 | `server` | a headless box reached over ssh | cli-tools bash git tmux starship nvim agents |
 | `workstation` | a machine someone sits at, any desktop | server + kitty bazel node go codex |
 | `desktop` | a workstation running this repo's bspwm/X11 stack | workstation + x11 |
+| `wayland-desktop` | a workstation running Umbriel + Noctalia | workstation + wayland |
 
 Roles nest (`roles/workstation` starts with `@server`). Modules outside any
 role are picked per host: `./install --roles desktop,wacom`. A module can
@@ -39,7 +41,8 @@ front instead of failing at a hotkey.
 install            links the selected modules' configs (dotbot, one pass per module)
 provision.sh       runs the selected modules' provision.sh in role order
 doctor             read-only check of links, renders, pins, and seams
-roles/             server, workstation, desktop - one module name per line
+roles/             server, workstation, desktop, wayland-desktop - one module
+                   name per line
 modules/<name>/    install.conf.yaml (dotbot links, sources relative to the module)
                    provision.sh     (pinned + sha256-verified tooling; standalone-runnable)
                    requires         (optional: modules this one cannot work without)
@@ -74,6 +77,11 @@ Modules:
   redshift, `Xresources`, the `swapescape` user unit, `lockscreen`,
   `desktop-session-log`. These stay together because sxhkd's hotkeys and
   polybar's toggle scripts reference bspwm's installed paths directly.
+- `wayland` - the Umbriel compositor's `config.toml`, the Noctalia shell's
+  `config.toml`, and `umbriel-tab-nav`, the script behind the tab-aware
+  focus/move keybinds. Config only: the compositor and shell are installed
+  by hand, so there is no `provision.sh`. Files are linked one by one, so
+  backups and Noctalia's runtime state stay out of the repo.
 - `wacom` - one tablet's `xsetwacom` mapping; per-host.
 - `herdr` - optional Herdr app config: keys, settings, two layouts, and a
   `paste-image` mod with its `herdr-paste-next` / `herdr-paste-reset`

@@ -6,7 +6,7 @@ Guidance for working on this repository.
 
 Personal dotfiles installed via Dotbot, organised as modules (one tool's
 config plus its provisioning) selected by roles (`server`, `workstation`,
-`desktop`). `./install --roles <role>` and `./provision.sh --roles <role>`
+`desktop`, `wayland-desktop`). `./install --roles <role>` and `./provision.sh --roles <role>`
 are the entry points; the selection is saved so later runs need no flags,
 and `./doctor` checks a machine against it read-only.
 
@@ -30,6 +30,14 @@ guidance) with this file (guidance for editing this repo).
   bspwm's installed config paths directly. `~/.config/bspwm` is a real
   directory with `bspwmrc`, `scripts/`, and `profiles/` linked into it, so
   an overlay's `profiles.d/` can sit beside them.
+- `modules/wayland/` - the Umbriel compositor and Noctalia shell configs
+  plus `bin/umbriel-tab-nav`, selected by the `wayland-desktop` role. Each
+  file is linked individually: `~/.config/umbriel` and `~/.config/noctalia`
+  stay real directories (backups live beside the tracked file), and
+  `~/.local/state/noctalia` is runtime state that is never tracked. No
+  `provision.sh` - both tools are installed by hand, with no pinned
+  upstream artifact to fetch. Umbriel's keybinds call the script by its
+  installed absolute path.
 - `apps/monitor-manager/` - an application, not a dotfile: the Python
   monitor-profile system with its own tests, `pyproject.toml`, `uv.lock`,
   and `CLAUDE.md`. Installed by `modules/x11/provision.sh` as a uv tool
