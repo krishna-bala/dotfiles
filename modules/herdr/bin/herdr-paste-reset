@@ -1,9 +1,0 @@
-#!/bin/sh
-# Reset the herdr image counter after a message is sent, so the next paste is
-# [Image #1]. Called from the Cursor agent's beforeSubmitPrompt hook. Must print
-# valid JSON on stdout; the hook never blocks the agent.
-
-state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/herdr-paste"
-cat >/dev/null 2>&1
-mkdir -p "$state_dir" 2>/dev/null && printf '0\n' >"$state_dir/count" 2>/dev/null
-echo '{}'

@@ -4,7 +4,7 @@
 # anything. What to run on a machine that is acting weird.
 #
 #   ./doctor            # the saved selection
-#   ./doctor --roles desktop,wacom
+#   ./doctor --roles desktop
 #
 # For every selected module: each link in install.conf.yaml points into
 # this checkout, each rendered file exists, and each pinned tool its
@@ -29,8 +29,7 @@ bad() {
 }
 
 parse_targets "$@"
-mapfile -t MODULES < <(resolve_modules "${TARGETS[@]}")
-check_requires "${MODULES[@]}"
+resolve_selection "${TARGETS[@]}"
 
 log "Selection: ${TARGETS[*]} -> ${MODULES[*]}"
 [ -f "$ROLES_FILE" ] && ok "saved in $ROLES_FILE" || note "not saved; ./install has not run with this selection"
@@ -110,7 +109,6 @@ for seam in \
   "$HOME/.tmux.conf.local" \
   "$CONFIG_HOME/kitty.local.conf" \
   "$CONFIG_HOME/dotfiles/local.env" \
-  "$CONFIG_HOME/bspwm/profiles.d" \
   "$HOME/.agents/AGENTS.local.md"; do
   if [ -e "$seam" ]; then ok "${seam/#$HOME/\~} present"; else printf '    [--]   %s absent\n' "${seam/#$HOME/\~}"; fi
 done

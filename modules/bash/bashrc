@@ -1,11 +1,8 @@
 #!/bin/bash
 # shellcheck disable=SC1091,SC1090
 
-# NOTE: Environment variable inheritance chain:
-#   GDM Xsession → ~/.profile → ~/.bashrc → bspwm → sxhkd → terminals
-#
-# Adding/changing vars: Edit here, new terminals pick it up immediately
-# Removing vars: Requires logout (sxhkd inherits at login and persists)
+# New shells read these settings. Log out and back in to clear old
+# variables inherited from the desktop session.
 
 # Ensure ~/.local/bin is on PATH for non-interactive shells too (dedup-guarded)
 [[ ":$PATH:" != *":$HOME/.local/bin:"* ]] && export PATH="$HOME/.local/bin:$PATH"

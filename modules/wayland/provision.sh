@@ -8,6 +8,8 @@ MODULE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$MODULE_DIR/../../lib/provision-lib.sh"
 
 require_not_root
+# screenrec uses pgrep/pkill, notify-send and the Wayland capture tools.
+pkg_ensure procps libnotify-bin wf-recorder slurp
 pkg_ensure python3-gi gir1.2-gtk-4.0
 if ! /usr/bin/python3 -c 'import tomllib' 2>/dev/null; then
   pkg_ensure python3-tomli

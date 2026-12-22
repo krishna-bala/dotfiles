@@ -1,6 +1,6 @@
 # PRD: Desktop Environment Consolidation (bspwm / polybar / sxhkd / rofi)
 
-Status: draft for review. Written 2026-06 against the pre-roles layout
+Historical design for the retired X11 desktop. Written 2026-06 against the pre-roles layout
 (`desktop-environment/`, `.venv`, `monitor-manager.py`); the file
 references below predate the move to `modules/x11/` and
 `apps/monitor-manager/`, and §1's "exactly one user" predates the

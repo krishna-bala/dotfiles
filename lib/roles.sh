@@ -8,7 +8,7 @@
 # (install.conf.yaml, applied by dotbot) and/or the provisioning that makes
 # that config work (provision.sh). A role is a file under roles/ naming the
 # modules a kind of machine gets, one per line; a line "@other" pulls in
-# another role's modules first, so roles nest (desktop = workstation + X11).
+# another role's modules first, so roles nest (desktop → wayland-desktop → workstation).
 #
 # The selection a machine was last installed with is saved to
 # $XDG_CONFIG_HOME/dotfiles/roles, so a bare ./install or ./provision.sh
@@ -58,9 +58,7 @@ list_roles() {
 
 # usage: check_requires <module>...
 # A module may ship a `requires` file naming modules it cannot work without
-# (sxhkd's bindings launch kitty; desktop-session-log greps with rg). Refuse a
-# selection that leaves one out, rather than discovering it from a hotkey
-# that does nothing.
+# (Umbriel launches kitty and its tab navigation script needs jq).
 check_requires() {
   local m r
   for m in "$@"; do
@@ -123,6 +121,15 @@ parse_targets() {
   fi
   [ "${#TARGETS[@]}" -gt 0 ] ||
     die "no roles selected: pass --roles <role>[,<role>] (available: $(list_roles | paste -sd' ')) or --modules <module>[,...]"
+}
+
+# Resolve the full selection before acting. A failed process substitution
+# would let mapfile return success even for a retired or unknown module.
+resolve_selection() {
+  local resolved
+  resolved="$(resolve_modules "$@")" || return 1
+  mapfile -t MODULES <<<"$resolved"
+  check_requires "${MODULES[@]}"
 }
 
 save_targets() {

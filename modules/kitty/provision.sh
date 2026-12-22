@@ -3,8 +3,7 @@
 # kitty/provision.sh - the terminal emulator (upstream binary bundle ->
 # ~/.local/kitty.app, kitty/kitten symlinked into ~/.local/bin) and the font
 # kitty.conf names. Pinned rather than apt: 22.04's kitty (0.21) is too old
-# for this repo's kitty.conf and kittens, and the X11 module's sxhkd
-# bindings and monitor-switch.sh hard-depend on the binary.
+# for this repo's kitty.conf and kittens.
 #
 # This is a client-side module: it belongs on machines someone sits at, not
 # on servers reached over ssh (the ssh kitten ships its own remote helper).

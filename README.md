@@ -1,11 +1,9 @@
 # dotfiles
 
-Personal dotfiles for four kinds of machine - a headless server, a
-workstation, a workstation running a bspwm-based X11 desktop, and one
-running the Umbriel/Noctalia Wayland desktop - installed
-via [Dotbot](https://github.com/anishathalye/dotbot) one module at a time.
-A machine picks a **role**; a role is a list of **modules**; a module is
-one tool's config plus the provisioning that makes it work.
+Personal dotfiles for servers, workstations and the Umbriel/Noctalia
+Wayland desktop. Choose a role to select modules. Each module supplies
+configuration, provisioning or both. [Dotbot](https://github.com/anishathalye/dotbot)
+links the selected configurations into your home directory.
 
 ```sh
 git clone --recurse-submodules https://github.com/krishna-bala/dotfiles ~/.dotfiles
@@ -26,14 +24,25 @@ pinned tool is at or above its pin, and which overlay seams are present.
 |---|---|---|
 | `server` | a headless box reached over ssh | cli-tools bash git tmux starship nvim agents |
 | `workstation` | a machine someone sits at, any desktop | server + kitty bazel node go codex |
-| `desktop` | a workstation running this repo's bspwm/X11 stack | workstation + x11 |
 | `wayland-desktop` | a workstation running Umbriel + Noctalia | workstation + wayland |
+| `desktop` | compatibility alias for `wayland-desktop` | same as `wayland-desktop` |
 
-Roles nest (`roles/workstation` starts with `@server`). Modules outside any
-role are picked per host: `./install --roles desktop,wacom`. A module can
-declare what it needs (`modules/x11/requires` names `kitty` and
-`cli-tools`), and a selection that leaves a requirement out is refused up
-front instead of failing at a hotkey.
+Roles nest. For example, `roles/workstation` starts with `@server`.
+The Wayland module requires `kitty` and `cli-tools`. Selection fails
+before installation if a dependency is missing or a target is unknown.
+
+### Moving from bspwm
+
+With a saved `desktop` selection, the next `./install` links the Wayland
+configs. Install Umbriel and Noctalia separately before switching sessions.
+Back up any live configs you want to keep and compare them with `modules/wayland/`.
+Use `workstation` if you manage your desktop separately.
+
+If a saved selection explicitly names `x11`, `wacom` or `herdr`, pass
+a supported role to `./provision.sh` and `./install`. The installer leaves
+packages, services and links from retired modules in place. Review these
+before updating the checkout. Old links and the editable monitor-manager
+installation can break when their source directories disappear.
 
 ## Layout
 
@@ -52,7 +61,7 @@ hosts/             per-machine values (see below)
 apps/              applications that live here but are not dotfiles
 lib/               provision-lib.sh (pins, sha256, apt), roles.sh, common.sh,
                    dotbot-plugins/render.py
-docs/              the desktop PRD and AirPods-on-Linux notes
+docs/              historical desktop PRD and AirPods-on-Linux notes
 dotbot/            the Dotbot submodule
 ```
 
@@ -73,21 +82,10 @@ Modules:
   with `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, and individual
   `~/.claude/skills/` compatibility links, plus the Claude Code status-line
   script. See [agent setup](modules/agents/README.md).
-- `x11` - bspwm, sxhkd, polybar (with rofi themes), picom, dunst,
-  redshift, `Xresources`, the `swapescape` user unit, `lockscreen`,
-  `desktop-session-log`. These stay together because sxhkd's hotkeys and
-  polybar's toggle scripts reference bspwm's installed paths directly.
 - `wayland` - Umbriel and Noctalia configs, tab navigation, screen
   recording and a searchable shortcut viewer on **Super+/**. Provisioning
-  installs the viewer's GTK dependencies. Install the compositor and shell
-  by hand. Individual links keep backups and runtime state outside the repo.
-- `wacom` - one tablet's `xsetwacom` mapping; per-host.
-- `herdr` - optional Herdr app config: keys, settings, two layouts, and a
-  `paste-image` mod with its `herdr-paste-next` / `herdr-paste-reset`
-  helpers in `~/.local/bin`. No role lists it; select it alongside one:
-  `./install --roles workstation,herdr`. The helpers put text on the X11
-  clipboard with `xclip`, which the `x11` module installs; on any other
-  setup install `xclip` yourself.
+  installs the GTK bindings, recording and notification tools. Individual
+  links keep backups and runtime state outside the repo.
 - `obsidian` - a starter pack for new Obsidian vaults (settings, vimrc,
   folder layout, `AGENTS.md`, `Home.md`). A hand-run module: no role lists
   it; run `modules/obsidian/seed-vault <vault-path>`. Seeded vaults own
@@ -98,28 +96,16 @@ Applications:
 - [`apps/umbriel-shortcuts/`](apps/umbriel-shortcuts/) - the GTK 4 shortcut
   viewer. Reads groups and descriptions from the config each time it opens.
 
-- `apps/monitor-manager/` - the EDID-based monitor-profile system bspwmrc
-  runs at login (Python, with its own tests, lockfile, and `CLAUDE.md`).
-  `modules/x11/provision.sh` installs it as a `uv tool` so `monitor-manager`
-  is on `PATH`; the profiles it applies stay config, in
-  `modules/x11/bspwm/profiles/`.
-
 ## Per-machine values
 
-Everything is a symlink except a handful of values that genuinely differ
-per machine - a panel's DPI, redshift's location, polybar's backlight and
-battery names, the wifi interface to fall back to. Those are merged by
-`./install` from three layers into `~/.config/dotfiles/host.env`, later
-layers winning:
+For manual Night Light location settings, copy
+`modules/wayland/noctalia/location.toml.example` to
+`~/.config/noctalia/location.toml` and edit the local copy only.
 
-1. `hosts/defaults.env` - tracked, complete
-2. `hosts/<hostname>.env` - tracked, for machines it's fine to describe here
-3. `~/.config/dotfiles/local.env` - untracked; the private overlay's seam
-
-Templates (`*.tmpl`, applied with the `render:` directive in a module's
-`install.conf.yaml`) substitute `${NAME}` from that file and are copied,
-not linked; `bspwmrc` exports it into the desktop session for polybar's
-`${env:NAME:fallback}` lookups.
+The installer still generates `~/.config/dotfiles/host.env` for overlays
+and the optional `render:` directive. It reads `hosts/defaults.env`,
+`hosts/<hostname>.env` and `~/.config/dotfiles/local.env` in order.
+Later values override earlier ones. The desktop needs no host defaults.
 
 ## Machine-local overlay
 
@@ -136,7 +122,7 @@ overlay wins:
 | `~/.tmux.conf.local` | tmux, before tpm loads | bindings, extra `@plugin`s |
 | `~/.config/kitty.local.conf` | kitty, last | font size, theme |
 | `~/.config/dotfiles/local.env` | `./install` | per-machine values (above) |
-| `~/.config/bspwm/profiles.d/*.yaml` | monitor-manager | private monitor profiles, shadowing tracked ones by name |
+| `~/.config/noctalia/location.toml` | Noctalia | optional Night Light location |
 
 None of these are shipped here; where absent, every reference is a no-op.
 `./install` runs no `clean:` pass, so a parent meta-repo that consumes this
@@ -152,15 +138,9 @@ newer copy installed by hand is kept and reported rather than rolled back
 (`FORCE_PINS=1` restores exact pins for a run). See `CLAUDE.md` for the
 policy in full.
 
-Where a distro package is new enough it is used instead of a source build:
-polybar needs >= 3.7.0 (`internal/tray`) and picom >= 13, which Ubuntu
-22.04 lacks and later releases may have.
-
 ## CI
 
-`.github/workflows/ci.yml` installs the `server` role from scratch in
-Ubuntu 22.04 and 24.04 containers (non-root user, `./provision.sh` +
-`./install`), checks the shell and tools work, and re-runs both to prove a
-converged machine is a no-op; tests `provision-lib.sh`'s sha256 refusal
-and role resolution; runs the monitor-manager suite; and shellchecks every
-tracked script.
+GitHub Actions installs the `server` role in Ubuntu 22.04 and 24.04
+containers and checks that a second run does no work. It also tests
+checksum verification, role resolution, the saved desktop alias and
+shortcut search, and runs ShellCheck on tracked shell scripts.
