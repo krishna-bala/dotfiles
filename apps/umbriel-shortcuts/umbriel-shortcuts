@@ -1,0 +1,197 @@
+#!/usr/bin/python3
+"""An on-demand GTK 4 reference for Umbriel's shortcuts."""
+
+import argparse
+import os
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Gdk", "4.0")
+from gi.repository import Gdk, GLib, Gtk, Pango
+
+from shortcuts import read_bindings, rows
+
+ICONS = {
+    "Apps & help": "view-app-grid",
+    "Focus windows": "view-restore",
+    "Window controls": "view-fullscreen",
+    "Screenshots & recording": "camera-photo",
+    "Move windows": "go-jump",
+    "Resize & zoom": "zoom-in",
+    "Workspaces & layouts": "view-grid",
+    "Tabs & columns": "view-dual",
+    "Night Light & brightness": "night-light",
+    "Scratchpad": "view-pin",
+    "Audio & playback": "audio-volume-high",
+    "Session": "system-shutdown",
+}
+
+
+def box(*classes, vertical=False, **kwargs):
+    direction = Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL
+    return Gtk.Box(orientation=direction, css_classes=list(classes), **kwargs)
+
+
+def label(text, *classes, xalign=0, **kwargs):
+    return Gtk.Label(label=text, xalign=xalign, css_classes=list(classes), **kwargs)
+
+
+def section(name, entries, color):
+    card = box("section", f"color{color}", vertical=True)
+    heading = box("heading", spacing=9)
+    heading.append(Gtk.Image.new_from_icon_name(ICONS.get(name, "input-keyboard") + "-symbolic"))
+    heading.append(label(name, hexpand=True, wrap=True))
+    card.append(heading)
+    for description, keys in entries:
+        row = box("binding", spacing=4)
+        row.append(label(description, "description", hexpand=True,
+                         wrap=True, wrap_mode=Pango.WrapMode.WORD_CHAR))
+        for key in keys:
+            role = "either" if key == "or" else "key"
+            row.append(label(key, role, valign=Gtk.Align.CENTER, xalign=0.5))
+        card.append(row)
+    return card
+
+
+class Sheet(Gtk.ApplicationWindow):
+    def __init__(self, app, path):
+        super().__init__(application=app, title="Umbriel Shortcuts", decorated=False)
+        display = self.get_display()
+        css = Gtk.CssProvider()
+        css.load_from_path(str(Path(__file__).resolve().with_name("style.css")))
+        Gtk.StyleContext.add_provider_for_display(
+            display, css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
+        monitor = display.get_monitors().get_item(0)
+        screen = monitor.get_geometry()
+        width = min(1520, int(screen.width * .94))
+        self.set_default_size(width, min(1080, int(screen.height * .9)))
+        self.columns = self.column_count(width)
+        self.error = None
+        try:
+            self.bindings = read_bindings(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            self.bindings = []
+            self.error = f"Couldn’t read {path}\n{exc}"
+        names = dict.fromkeys(b.group for b in self.bindings)
+        self.colors = {name: i % 5 for i, name in enumerate(names)}
+
+        root = box(vertical=True)
+        self.set_child(root)
+        bar = box("bar", spacing=16)
+        handle = Gtk.WindowHandle()
+        identity = box(spacing=12)
+        icon = Gtk.Image.new_from_icon_name("input-keyboard-symbolic")
+        icon.set_pixel_size(24)
+        icon.add_css_class("logo")
+        identity.append(icon)
+        titles = box(vertical=True, spacing=2)
+        titles.append(label("Shortcuts", "title"))
+        self.count = label("", "muted", width_chars=23)
+        titles.append(self.count)
+        identity.append(titles)
+        handle.set_child(identity)
+        bar.append(handle)
+
+        self.search = Gtk.SearchEntry(hexpand=True, valign=Gtk.Align.CENTER)
+        self.search.set_width_chars(8)
+        self.placeholder(width)
+        self.search.set_key_capture_widget(self)
+        self.search.connect("changed", self.filter_rows)
+        bar.append(self.search)
+        close = Gtk.Button(label="Esc", tooltip_text="Close shortcuts", valign=Gtk.Align.CENTER)
+        close.connect("clicked", lambda *_: self.close())
+        bar.append(close)
+        root.append(bar)
+        self.scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        self.scroll.get_hadjustment().connect("notify::page-size", self.resize_columns)
+        root.append(self.scroll)
+        keys = Gtk.EventControllerKey()
+        keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        keys.connect("key-pressed", self.key_pressed)
+        self.add_controller(keys)
+        self.search.grab_focus()
+        self.filter_rows()
+
+    def key_pressed(self, controller, key, code, state):
+        if key == Gdk.KEY_Escape:
+            self.close()
+        elif state & Gdk.ModifierType.CONTROL_MASK and key == Gdk.KEY_f:
+            self.search.grab_focus()
+            self.search.select_region(0, -1)
+        elif key in (Gdk.KEY_Up, Gdk.KEY_Down, Gdk.KEY_Page_Up, Gdk.KEY_Page_Down):
+            adj = self.scroll.get_vadjustment()
+            step = 36 if key in (Gdk.KEY_Up, Gdk.KEY_Down) else adj.get_page_increment()
+            down = key in (Gdk.KEY_Down, Gdk.KEY_Page_Down)
+            adj.set_value(adj.get_value() + (step if down else -step))
+        else:
+            return False
+        return True
+
+    @staticmethod
+    def column_count(width):
+        return max(1, min(3, int(width // 440)))
+
+    def placeholder(self, width):
+        prompt = "Search keys, actions or groups" if width > 670 else "Search"
+        self.search.set_property("placeholder-text", prompt)
+
+    def resize_columns(self, adjustment, prop):
+        self.placeholder(adjustment.get_page_size())
+        count = self.column_count(adjustment.get_page_size())
+        if count != self.columns:
+            self.columns = count
+            GLib.idle_add(self.filter_rows)
+
+    def filter_rows(self, *_):
+        query = self.search.get_text().strip()
+        groups = {}
+        count = 0
+        for binding in self.bindings:
+            if not query or binding.matches(query):
+                groups.setdefault(binding.group, []).append(binding)
+                count += 1
+
+        self.count.set_text(f"{count} shortcut{'s' if count != 1 else ''}  ·  "
+                            f"{len(groups)} group{'s' if len(groups) != 1 else ''}")
+        body = box("body", homogeneous=True, spacing=16)
+        if not groups:
+            message = self.error or ("No matching shortcuts" if query else "No shortcuts in [keybinds]")
+            body.append(label(message, "muted", wrap=True, xalign=0.5))
+        else:
+            # Place each group in the shortest column. Keep each group intact.
+            columns = [box(vertical=True, spacing=12) for _ in range(self.columns)]
+            heights = [0] * len(columns)
+            for column in columns:
+                body.append(column)
+            for name, bindings in groups.items():
+                entries = list(rows(bindings))
+                index = heights.index(min(heights))
+                columns[index].append(section(name, entries, self.colors[name]))
+                heights[index] += len(entries) + 2
+        self.scroll.set_child(body)
+        self.scroll.get_vadjustment().set_value(0)
+
+
+def main():
+    default = Path(os.getenv("XDG_CONFIG_HOME") or Path.home() / ".config")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=default / "umbriel/config.toml")
+    args = parser.parse_args()
+
+    def toggle(app):
+        if window := app.get_active_window():
+            window.close()
+        else:
+            Sheet(app, args.config).present()
+
+    # GTK forwards subsequent invocations to the first instance over D-Bus.
+    app = Gtk.Application(application_id="org.dotfiles.UmbrielShortcuts")
+    app.connect("activate", toggle)
+    return app.run([])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

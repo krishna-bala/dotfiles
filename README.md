@@ -77,11 +77,10 @@ Modules:
   redshift, `Xresources`, the `swapescape` user unit, `lockscreen`,
   `desktop-session-log`. These stay together because sxhkd's hotkeys and
   polybar's toggle scripts reference bspwm's installed paths directly.
-- `wayland` - the Umbriel compositor's `config.toml`, the Noctalia shell's
-  `config.toml`, and `umbriel-tab-nav`, the script behind the tab-aware
-  focus/move keybinds. Config only: the compositor and shell are installed
-  by hand, so there is no `provision.sh`. Files are linked one by one, so
-  backups and Noctalia's runtime state stay out of the repo.
+- `wayland` - Umbriel and Noctalia configs, tab navigation, screen
+  recording and a searchable shortcut viewer on **Super+/**. Provisioning
+  installs the viewer's GTK dependencies. Install the compositor and shell
+  by hand. Individual links keep backups and runtime state outside the repo.
 - `wacom` - one tablet's `xsetwacom` mapping; per-host.
 - `herdr` - optional Herdr app config: keys, settings, two layouts, and a
   `paste-image` mod with its `herdr-paste-next` / `herdr-paste-reset`
@@ -95,6 +94,9 @@ Modules:
   their copy afterwards. See [the module README](modules/obsidian/README.md).
 
 Applications:
+
+- [`apps/umbriel-shortcuts/`](apps/umbriel-shortcuts/) - the GTK 4 shortcut
+  viewer. Reads groups and descriptions from the config each time it opens.
 
 - `apps/monitor-manager/` - the EDID-based monitor-profile system bspwmrc
   runs at login (Python, with its own tests, lockfile, and `CLAUDE.md`).

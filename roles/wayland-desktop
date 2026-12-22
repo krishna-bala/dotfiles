@@ -1,6 +1,5 @@
-# wayland-desktop - a workstation running the Umbriel compositor with the
-# Noctalia shell. Both are installed by hand; this role only links their
-# configs. It sits beside `desktop` (the bspwm/X11 stack) and a machine can
-# select both: ./install --roles desktop,wayland-desktop
+# Umbriel and Noctalia are installed by hand. This role links their
+# configs and provisions the shortcuts viewer. It can coexist with
+# `desktop` (bspwm/X11) via ./install --roles desktop,wayland-desktop
 @workstation
 wayland
