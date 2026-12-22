@@ -91,15 +91,7 @@ pkg_ensure() {
   fi
   pkg_install "${missing[@]}"
 }
-# usage: pkg_candidate_version <package> -> the version apt would install, or
-# nothing when the package is unknown. Lets a module take the distro package
-# when it is new enough and source-build only where it is not.
-pkg_candidate_version() {
-  case "$(os_family)" in
-  debian) apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/ && $2 != "(none)" {print $2}' ;;
-  *) return 0 ;;
-  esac
-}
+
 # usage: version_ge <version> <floor>
 version_ge() {
   [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n1)" = "$2" ]
@@ -294,17 +286,12 @@ report_stale_copies() {
 }
 
 # ----------------------------------------------------------------------------
-# Nerd Fonts (one release pins all per-font archives; sha256s from the
-# release's published SHA-256.txt). kitty uses JetBrainsMono; the X11 module
-# adds Iosevka and FantasqueSansMono for rofi, so the pins live here.
+# JetBrainsMono for kitty. The checksum comes from the Nerd Fonts
+# release's SHA-256.txt.
 # ----------------------------------------------------------------------------
 NERD_FONTS_VERSION="v3.4.0"
 # shellcheck disable=SC2034  # consumed by the scripts that source this lib
 NERD_FONT_JETBRAINSMONO_SHA256="ef552a3e638f25125c6ad4c51176a6adcdce295ab1d2ffacf0db060caf8c1582"
-# shellcheck disable=SC2034
-NERD_FONT_IOSEVKA_SHA256="213ee24cda99ca84d0a8326de133e7e8b2baf9ba23659ce829f589f771d357d2"
-# shellcheck disable=SC2034
-NERD_FONT_FANTASQUESANSMONO_SHA256="462b5490475fb8560dded4eb6cdd9cfd0049b800acee329094def095557d0ffd"
 
 # usage: install_nerd_font <ArchiveName> <sha256>
 # Installs one nerd-fonts archive into a versioned directory under
@@ -340,9 +327,7 @@ install_nerd_font() {
 }
 
 # ----------------------------------------------------------------------------
-# uv is needed by more than one module (cli-tools; the X11 module installs
-# the monitor-manager with it), so its pin lives here as the single source
-# of truth.
+# uv and uvx for cli-tools.
 # ----------------------------------------------------------------------------
 UV_VERSION="0.11.20"
 UV_SHA256="5de211d9278af365497d387e25316907b3b4a9f25b4476dd6dbf238d6f85cff3"

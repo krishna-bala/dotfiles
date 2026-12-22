@@ -1,5 +1,2 @@
-# desktop - a workstation running this repo's bspwm/X11 stack. Hardware
-# extras that only some desktops have (wacom) are picked per host:
-#   ./install --roles desktop,wacom
-@workstation
-x11
+# Compatibility for machines that saved "desktop" before the Wayland move.
+@wayland-desktop

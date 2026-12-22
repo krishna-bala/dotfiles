@@ -20,7 +20,7 @@ mkdir -p "$HOME/.local/bin"
 # update the version AND its sha256 (from the upstream release's published
 # checksums), review the upstream diff, then re-run. Nothing here ever
 # resolves "latest" at runtime (see CLAUDE.md). UV_VERSION lives in
-# lib/provision-lib.sh, shared with the X11 module.
+# lib/provision-lib.sh alongside install_uv.
 GLAB_VERSION="v1.112.0"
 GLAB_SHA256="71eb77a13dd57f3add103e979b20dbd9f4730bcaf9501ae2e8ac14cb4585c707"
 LAZYGIT_VERSION="v0.62.2"
@@ -53,7 +53,7 @@ if have rg; then skip "ripgrep already installed"; else
 fi
 
 # ----------------------------------------------------------------------------
-# uv (python package/venv manager; pin shared with the X11 module)
+# uv (python package/venv manager)
 # ----------------------------------------------------------------------------
 install_uv
 

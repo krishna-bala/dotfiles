@@ -36,8 +36,7 @@ EOF
 
 require_not_root
 PARSE_TARGETS_STRICT=1 parse_targets "$@"
-mapfile -t MODULES < <(resolve_modules "${TARGETS[@]}")
-check_requires "${MODULES[@]}"
+resolve_selection "${TARGETS[@]}"
 
 init_provision_log "$REPO_ROOT/provision.log"
 require_supported_platform

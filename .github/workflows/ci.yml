@@ -52,7 +52,7 @@ jobs:
             set -euo pipefail
             [ "$(readlink ~/.bashrc)" = "$HOME/dotfiles/modules/bash/bashrc" ]
             [ -x ~/.local/bin/clipimg ]
-            [ ! -e ~/.config/bspwm ] && [ ! -e ~/.config/kitty ] && [ ! -e ~/.local/kitty.app ]
+            [ ! -e ~/.config/umbriel ] && [ ! -e ~/.config/noctalia ] && [ ! -e ~/.config/kitty ] && [ ! -e ~/.local/kitty.app ]
             [ "$(cat ~/.config/dotfiles/roles)" = server ]
             # an interactive shell sources the whole chain and lands on lsd
             bash -ic "type ll" | grep -q lsd
@@ -134,17 +134,36 @@ jobs:
           REPO_ROOT="$PWD"
           . ./lib/common.sh
           . ./lib/roles.sh
-          # nesting, order, dedup
-          [ "$(resolve_modules desktop | tr '\n' ' ')" = "cli-tools bash git tmux starship nvim agents kitty bazel node go codex x11 " ]
-          [ "$(resolve_modules wayland-desktop | tail -1)" = wayland ]
-          check_requires $(resolve_modules wayland-desktop)
+          # The saved desktop name must resolve to the full Wayland role.
+          [ "$(resolve_modules wayland-desktop | tr '\n' ' ')" = "cli-tools bash git tmux starship nvim agents kitty bazel node go codex wayland " ]
+          [ "$(resolve_modules desktop)" = "$(resolve_modules wayland-desktop)" ]
+          [ "$(resolve_modules desktop wayland-desktop)" = "$(resolve_modules desktop)" ]
+          resolve_selection desktop
           # a module reached twice is applied once
           [ "$(resolve_modules server workstation | wc -l)" = "$(resolve_modules workstation | wc -l)" ]
-          # requires: wacom without x11 is refused
-          if (check_requires wacom); then echo "check_requires let wacom through without x11" >&2; exit 1; fi
-          check_requires $(resolve_modules desktop wacom)
+          # The wayland module alone lacks kitty and cli-tools.
+          if (check_requires wayland); then echo "missing Wayland requirements accepted" >&2; exit 1; fi
+          # Avoid applying part of an old saved selection.
+          for retired in x11 wacom herdr; do
+            if (resolve_selection desktop "$retired"); then
+              echo "retired module $retired accepted" >&2
+              exit 1
+            fi
+          done
           # unknown names are refused
           if (resolve_modules nonsense 2>/dev/null); then echo "unknown role accepted" >&2; exit 1; fi
+      - name: saved desktop selection
+        run: |
+          set -euo pipefail
+          export XDG_CONFIG_HOME="$(mktemp -d)"
+          mkdir -p "$XDG_CONFIG_HOME/dotfiles"
+          printf '%s\n' desktop > "$XDG_CONFIG_HOME/dotfiles/roles"
+          REPO_ROOT="$PWD"
+          . ./lib/common.sh
+          . ./lib/roles.sh
+          parse_targets
+          resolve_selection "${TARGETS[@]}"
+          [ "${MODULES[*]}" = "cli-tools bash git tmux starship nvim agents kitty bazel node go codex wayland" ]
       - name: Umbriel shortcut groups and search
         run: python3 -m unittest discover -s apps/umbriel-shortcuts
       - name: entry point argument handling
@@ -159,44 +178,6 @@ jobs:
           printf '%s\n' "$out" | grep -q 'unknown argument: --bogus'
           # no selection anywhere is a clear error, not a crash
           (./provision.sh 2>&1 || true) | grep -q 'no roles selected'
-
-  monitor-manager-tests:
-    name: monitor-manager tests
-    # ubuntu-24.04 matches the newest machine this repo targets
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-
-      # Reuse the repo's own pinned + sha256-verified uv installer instead of
-      # a third-party setup action; this also exercises provision-lib.sh on
-      # every run.
-      - name: Install uv (via provision-lib.sh)
-        run: |
-          mkdir -p "$HOME/.local/bin"
-          . ./lib/provision-lib.sh
-          install_uv
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
-      # One safety-snapshot test shells out to real xrandr and skips without
-      # a display; run it for real under a virtual one.
-      - name: Install xvfb + xrandr
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb x11-xserver-utils
-
-      - name: Sync venv from lockfile
-        working-directory: apps/monitor-manager
-        run: uv sync --locked
-
-      - name: Run tests
-        working-directory: apps/monitor-manager
-        run: xvfb-run -a uv run --no-sync pytest -q
-
-      # The same install path modules/x11/provision.sh uses
-      - name: uv tool install works
-        working-directory: apps/monitor-manager
-        run: |
-          uv export --locked --no-dev --no-hashes --no-emit-project -q -o /tmp/constraints.txt
-          uv tool install --editable -c /tmp/constraints.txt .
-          monitor-manager --help
 
   shellcheck:
     name: shellcheck

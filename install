@@ -4,7 +4,6 @@
 # selected module.
 #
 #   ./install --roles desktop          # first run on a machine of that kind
-#   ./install --roles desktop,wacom    # a role plus an extra module
 #   ./install                          # re-apply the saved selection
 #
 # Roles live in roles/, modules in modules/ (see lib/roles.sh). The
@@ -43,18 +42,14 @@ EOF
 }
 
 parse_targets "$@"
-mapfile -t MODULES < <(resolve_modules "${TARGETS[@]}")
-check_requires "${MODULES[@]}"
+resolve_selection "${TARGETS[@]}"
 
 cd "$REPO_ROOT"
 git submodule sync --quiet --recursive
 git submodule update --init --recursive
 
-# Per-machine values (DPI, redshift location, network interface, ...) are
-# merged from three layers into one generated file that templates and
-# scripts read; later layers win. hosts/defaults.env is tracked and complete,
-# hosts/<hostname>.env is tracked for machines it's fine to describe in
-# public, and dotfiles/local.env is the untracked seam for a private overlay.
+# Preserve the per-host template and private overlay interface even when
+# the selected modules only link files. Later layers win.
 write_host_env() {
   local host layer
   host="$(hostname -s)"

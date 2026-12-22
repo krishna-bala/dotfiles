@@ -1,22 +1,9 @@
 """render - a dotbot directive for the few files that differ per machine.
 
-Symlinks carry everything in this repo except a handful of values that are
-genuinely per-host (a panel's DPI, redshift's location, a wifi interface
-name). Those files are templates: ``${NAME}`` placeholders substituted from
-the generated ``$XDG_CONFIG_HOME/dotfiles/host.env`` (written by ./install
-from hosts/defaults.env, hosts/<hostname>.env, and the untracked
-dotfiles/local.env), and the result is *copied* to its destination.
-
-    - render:
-        ~/.Xresources: Xresources.tmpl
-        ~/.config/redshift.conf:
-          path: redshift.conf.tmpl
-          mode: "0644"
-
-Sources are relative to dotbot's base directory (the module), like ``link``.
-A placeholder with no value is an error, not a blank - a silently empty DPI
-is worse than a failed install. Rendering is idempotent: an unchanged
-destination is left untouched and reported as such.
+Templates substitute ``${NAME}`` from the generated host.env. The installer
+merges hosts/defaults.env, hosts/<hostname>.env and dotfiles/local.env.
+Sources are relative to the module. Missing values fail the install and
+unchanged destinations are left untouched.
 """
 
 import os

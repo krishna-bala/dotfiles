@@ -1,4 +1,4 @@
-# workstation - a machine someone sits at, with or without this repo's X11
+# workstation - a machine someone sits at, with or without this repo's Wayland
 # desktop: everything a server gets, plus the terminal emulator and the
 # language toolchains used for local development.
 @server

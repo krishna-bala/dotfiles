@@ -1,5 +1,4 @@
-# Umbriel and Noctalia are installed by hand. This role links their
-# configs and provisions the shortcuts viewer. It can coexist with
-# `desktop` (bspwm/X11) via ./install --roles desktop,wayland-desktop
+# Install Umbriel and Noctalia by hand. This role links their configs
+# and provisions the tools used by the desktop shortcuts.
 @workstation
 wayland
