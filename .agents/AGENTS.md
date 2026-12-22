@@ -31,13 +31,12 @@ guidance) with this file (guidance for editing this repo).
   directory with `bspwmrc`, `scripts/`, and `profiles/` linked into it, so
   an overlay's `profiles.d/` can sit beside them.
 - `modules/wayland/` - the Umbriel compositor and Noctalia shell configs
-  plus `bin/umbriel-tab-nav`, selected by the `wayland-desktop` role. Each
-  file is linked individually: `~/.config/umbriel` and `~/.config/noctalia`
-  stay real directories (backups live beside the tracked file), and
-  `~/.local/state/noctalia` is runtime state that is never tracked. No
-  `provision.sh` - both tools are installed by hand, with no pinned
-  upstream artifact to fetch. Umbriel's keybinds call the script by its
-  installed absolute path.
+  plus tab navigation and recording helpers. The `wayland-desktop` role
+  links individual files so backups and Noctalia runtime state stay out
+  of the repo. Umbriel and Noctalia are installed by hand.
+- `apps/umbriel-shortcuts/` - a GTK 4 viewer for the annotated Umbriel
+  keybindings. The Wayland module links its executable and provisions
+  its distro dependencies.
 - `apps/monitor-manager/` - an application, not a dotfile: the Python
   monitor-profile system with its own tests, `pyproject.toml`, `uv.lock`,
   and `CLAUDE.md`. Installed by `modules/x11/provision.sh` as a uv tool

@@ -9,102 +9,121 @@ numlock_toggle = true
 options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
 
 [keybinds]
-
-"Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+slash" = { action = "spawn noctalia msg panel-toggle soul/umbriel-keybinds:panel", repeat = false }  # searchable keybinds (Noctalia plugin)
-"Mod+Shift+slash" = { action = "cheatsheet-toggle", repeat = false }  # Umbriel's quick cheatsheet
+# The shortcuts viewer reads ## groups and trailing # descriptions.
+## Apps & help
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }  # Open launcher
+"Mod+Return" = { action = "spawn kitty", repeat = false }  # Open Kitty
 "Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }  # Noctalia settings
-"Mod+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }  # night light schedule on/off
-"Mod+Shift+N" = { action = "spawn noctalia msg nightlight-force-toggle", repeat = false }  # force night light now
-"Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }  # focused window
-"Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }  # region
-"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }  # focused monitor
-"Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }  # every monitor
-"Ctrl+Print" = { action = "spawn screenrec", repeat = false }  # start/stop recording the focused monitor
-"Ctrl+Shift+Print" = { action = "spawn screenrec region", repeat = false }  # start/stop recording a region
-"Mod+backslash" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }  # cycle this workspace's layout: scrolling, dwindle, stacking
-"Mod+O" = { action = "overview-toggle", repeat = false }  # workspace overview
-"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }  # every window at once; click one to switch
-"Alt+Tab" = "window-focus-next"            # next window in layout order (Umbriel has no recent-first switcher)
-"Alt+Shift+Tab" = "window-focus-previous"
-"Mod+Escape" = "session-quit"
-"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+slash" = { action = "spawn umbriel-shortcuts", repeat = false }  # Search shortcuts
+"Mod+Shift+slash" = { action = "cheatsheet-toggle", repeat = false }  # Umbriel quick reference
 
-"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up 1%", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down 1%", allow_when_locked = true }
-"Shift+XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up 5%", allow_when_locked = true }
-"Shift+XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down 5%", allow_when_locked = true }
+## Focus windows
+"Alt+Tab" = "window-focus-next"  # Next in layout
+"Alt+Shift+Tab" = "window-focus-previous"  # Previous in layout
+"Mod+F1" = "window-focus-next"  # Focus next window
+"Mod+H" = "window-focus-left"  # Focus left
+"Mod+Left" = "window-focus-left"  # Focus left
+"Mod+J" = { action = "spawn umbriel-tab-nav focus down" }  # Focus down or next tab
+"Mod+Down" = { action = "spawn umbriel-tab-nav focus down" }  # Focus down or next tab
+"Mod+K" = { action = "spawn umbriel-tab-nav focus up" }  # Focus up or previous tab
+"Mod+Up" = { action = "spawn umbriel-tab-nav focus up" }  # Focus up or previous tab
+"Mod+L" = "window-focus-right"  # Focus right
+"Mod+Right" = "window-focus-right"  # Focus right
+"Mod+WheelUp" = "window-focus-left"  # Focus left
+"Mod+WheelDown" = "window-focus-right"  # Focus right
 
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = { action = "spawn umbriel-tab-nav focus down" }  # tab-aware
-"Mod+Up" = { action = "spawn umbriel-tab-nav focus up" }  # tab-aware
-"Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = { action = "spawn umbriel-tab-nav focus down" }  # tab-aware
-"Mod+K" = { action = "spawn umbriel-tab-nav focus up" }  # tab-aware
-"Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
-"Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Down" = { action = "spawn umbriel-tab-nav move down" }  # tab-aware
-"Mod+Shift+Up" = { action = "spawn umbriel-tab-nav move up" }  # tab-aware
-"Mod+Shift+Right" = "column-move-right"
-"Mod+Shift+H" = "column-move-left"   # vim-style, same as the arrows
-"Mod+Shift+J" = { action = "spawn umbriel-tab-nav move down" }  # tab-aware
-"Mod+Shift+K" = { action = "spawn umbriel-tab-nav move up" }  # tab-aware
-"Mod+Shift+L" = "column-move-right"
+## Window controls
+"Mod+W" = { action = "window-close", repeat = false }  # Close window
+"Mod+T" = { action = "window-toggle-floating", repeat = false }  # Toggle floating
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }  # Switch floating / tiled focus
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }  # Toggle pin
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }  # Toggle fullscreen
+"Mod+Shift+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }  # Windowed fullscreen
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }  # Toggle maximize
+"Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }  # Maximize to edges
 
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Shift+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
-"Mod+R" = "window-cycle-primary-extent"
-"Mod+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+Minus" = "window-modify-primary-extent -0.02"
-"Mod+Equal" = "window-modify-primary-extent +0.02"
-"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
-"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+bracketleft" = "window-consume-or-expel-left"    # into the left column, or split out of this one
-"Mod+bracketright" = "window-consume-or-expel-right"
-"Mod+W" = { action = "window-close", repeat = false }
-"Mod+Period" = { action = "column-toggle-tabbed", repeat = false }
-"Mod+Alt+Right" = "column-focus-tab-next"
-"Mod+Alt+Left" = "column-focus-tab-previous"
-"Mod+WheelUp" = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
-"Mod+Ctrl+WheelUp" = "zoom-in"
-"Mod+Ctrl+WheelDown" = "zoom-out"
+## Screenshots & recording
+"Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }  # Capture window
+"Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }  # Capture region
+"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }  # Capture monitor
+"Mod+Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }  # Capture all monitors
+"Ctrl+Print" = { action = "spawn screenrec", repeat = false }  # Start / stop recording
+"Ctrl+Shift+Print" = { action = "spawn screenrec region", repeat = false }  # Record region / stop
 
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+8" = "workspace-switch --index 8"
-"Mod+9" = "workspace-switch --index 9"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+Shift+8" = "window-move-to-workspace --index 8"
-"Mod+Shift+9" = "window-move-to-workspace --index 9"
-"Mod+S" = "scratchpad-toggle"
-"Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }  # send to / take back from the scratchpad
-"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }  # launcher, as rofi on bspwm
-"Mod+Tab" = "scratchpad-focus-next"
+## Resize & zoom
+"Mod+Minus" = "window-modify-primary-extent -0.02"  # Decrease width
+"Mod+Equal" = "window-modify-primary-extent +0.02"  # Increase width
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"  # Decrease height
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"  # Increase height
+"Mod+R" = "window-cycle-primary-extent"  # Next size preset
+"Mod+Shift+R" = "window-cycle-primary-extent-back"  # Previous size preset
+"Mod+Ctrl+WheelUp" = "zoom-in"  # Zoom in
+"Mod+Ctrl+WheelDown" = "zoom-out"  # Zoom out
+
+## Move windows
+"Mod+Shift+H" = "column-move-left"  # Move column left
+"Mod+Shift+Left" = "column-move-left"  # Move column left
+"Mod+Shift+J" = { action = "spawn umbriel-tab-nav move down" }  # Move down or to next tab
+"Mod+Shift+Down" = { action = "spawn umbriel-tab-nav move down" }  # Move down or to next tab
+"Mod+Shift+K" = { action = "spawn umbriel-tab-nav move up" }  # Move up or to previous tab
+"Mod+Shift+Up" = { action = "spawn umbriel-tab-nav move up" }  # Move up or to previous tab
+"Mod+Shift+L" = "column-move-right"  # Move column right
+"Mod+Shift+Right" = "column-move-right"  # Move column right
+
+## Night Light & brightness
+"Mod+N" = { action = "spawn noctalia msg nightlight-toggle", repeat = false }  # Toggle Night Light schedule
+"Mod+Shift+N" = { action = "spawn noctalia msg nightlight-force-toggle", repeat = false }  # Force Night Light now
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down 1%", allow_when_locked = true }  # Dim by 1%
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up 1%", allow_when_locked = true }  # Brighten by 1%
+"Shift+XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down 5%", allow_when_locked = true }  # Dim by 5%
+"Shift+XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up 5%", allow_when_locked = true }  # Brighten by 5%
+
+## Tabs & columns
+"Mod+Period" = { action = "column-toggle-tabbed", repeat = false }  # Toggle tabbed column
+"Mod+Alt+Left" = "column-focus-tab-previous"  # Previous tab
+"Mod+Alt+Right" = "column-focus-tab-next"  # Next tab
+"Mod+bracketleft" = "window-consume-or-expel-left"  # Join or split left
+"Mod+bracketright" = "window-consume-or-expel-right"  # Join or split right
+
+## Scratchpad
+"Mod+S" = "scratchpad-toggle"  # Show or hide scratchpad
+"Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }  # Add or remove window
+"Mod+Tab" = "scratchpad-focus-next"  # Next scratchpad window
+
+## Audio & playback
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }  # Volume down
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }  # Volume up
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }  # Toggle mute
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }  # Play / pause
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }  # Previous track
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }  # Next track
+
+## Workspaces & layouts
+"Mod+O" = { action = "overview-toggle", repeat = false }  # Workspace overview
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }  # Show all windows
+"Mod+backslash" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }  # Cycle layout
+"Mod+1" = "workspace-switch --index 1"  # Switch to workspace
+"Mod+2" = "workspace-switch --index 2"  # Switch to workspace
+"Mod+3" = "workspace-switch --index 3"  # Switch to workspace
+"Mod+4" = "workspace-switch --index 4"  # Switch to workspace
+"Mod+5" = "workspace-switch --index 5"  # Switch to workspace
+"Mod+6" = "workspace-switch --index 6"  # Switch to workspace
+"Mod+7" = "workspace-switch --index 7"  # Switch to workspace
+"Mod+8" = "workspace-switch --index 8"  # Switch to workspace
+"Mod+9" = "workspace-switch --index 9"  # Switch to workspace
+"Mod+Shift+1" = "window-move-to-workspace --index 1"  # Send to workspace
+"Mod+Shift+2" = "window-move-to-workspace --index 2"  # Send to workspace
+"Mod+Shift+3" = "window-move-to-workspace --index 3"  # Send to workspace
+"Mod+Shift+4" = "window-move-to-workspace --index 4"  # Send to workspace
+"Mod+Shift+5" = "window-move-to-workspace --index 5"  # Send to workspace
+"Mod+Shift+6" = "window-move-to-workspace --index 6"  # Send to workspace
+"Mod+Shift+7" = "window-move-to-workspace --index 7"  # Send to workspace
+"Mod+Shift+8" = "window-move-to-workspace --index 8"  # Send to workspace
+"Mod+Shift+9" = "window-move-to-workspace --index 9"  # Send to workspace
+
+## Session
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }  # Toggle shortcut inhibition
+"Mod+Escape" = "session-quit"  # Quit Umbriel
 
 [layout]
 mode = "scrolling"                   # "scrolling", "dwindle", "master", or "stacking".
@@ -124,6 +143,10 @@ default_floating_size_px = { width = 1100, height = 720 }   # Noctalia settings
 match.app_id = "^dev.noctalia.UmbrielSharePicker$"
 default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^org[.]dotfiles[.]UmbrielShortcuts$"
+default_floating = true
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.UmbrielShortcuts$"

@@ -1,5 +1,5 @@
 # wayland - the Umbriel compositor's config, the Noctalia shell's config,
-# and the tab-navigation script Umbriel's keybinds call. Individual files
+# and the helpers Umbriel's keybinds call. Individual files
 # are linked, not the directories: ~/.config/umbriel and ~/.config/noctalia
 # are real directories where the tools and the owner keep backups beside
 # the tracked file, and Noctalia's runtime state (~/.local/state/noctalia)
@@ -15,3 +15,4 @@
     ~/.config/noctalia/config.toml: noctalia/config.toml
     ~/.local/bin/umbriel-tab-nav: bin/umbriel-tab-nav
     ~/.local/bin/screenrec: bin/screenrec
+    ~/.local/bin/umbriel-shortcuts: ../../apps/umbriel-shortcuts/umbriel-shortcuts
