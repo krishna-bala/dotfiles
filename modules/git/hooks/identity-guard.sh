@@ -10,9 +10,9 @@
 # live on the remote.
 
 # The only committer addresses allowed to create commits in this repo:
-# the personal identity and the one Claude Code web sessions commit under.
+# the personal identity, Claude Code and Codex Cloud.
 guard_allowed_emails() {
-    printf '%s\n' 'krishna0bala@proton.me' 'noreply@anthropic.com'
+    printf '%s\n' 'krishna0bala@proton.me' 'noreply@anthropic.com' 'codex@localhost'
 }
 
 # Lowercase, since the domain half of an address is case-insensitive and the
