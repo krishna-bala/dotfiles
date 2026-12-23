@@ -2,7 +2,7 @@
 #
 # cli-tools/provision.sh - the CLI tools bashrc and bash_aliases assume:
 # fzf, ripgrep, fd, lsd, lazygit, jq, uv, glab. Release-tarball tools are
-# pinned (floor) + sha256; fd and ripgrep come from apt.
+# pinned (floor) + sha256; fd, ripgrep and rclone come from apt.
 
 set -euo pipefail
 
@@ -37,7 +37,7 @@ log "Base packages"
 pkg_ensure curl wget unzip xz-utils jq python3
 
 # ----------------------------------------------------------------------------
-# apt-managed CLI tools: fd, ripgrep (distro versions, presence-checked)
+# apt-managed CLI tools: fd, ripgrep, rclone (distro versions, presence-checked)
 # ----------------------------------------------------------------------------
 log "fd"
 if have fd; then
@@ -50,6 +50,11 @@ fi
 log "ripgrep"
 if have rg; then skip "ripgrep already installed"; else
   pkg_ensure ripgrep
+fi
+
+log "rclone"
+if have rclone; then skip "rclone already installed"; else
+  pkg_ensure rclone
 fi
 
 # ----------------------------------------------------------------------------
