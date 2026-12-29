@@ -117,6 +117,13 @@ and ignore lid closes on AC or while docked, check the host's logind
 settings for `HandleLidSwitch=suspend`, `HandleLidSwitchExternalPower=ignore`
 and `HandleLidSwitchDocked=ignore`. Dotfiles leave these settings alone.
 
+## Noctalia plugins
+
+Install and enable Umbriel Companion (`noctalia/umbriel-companion`) and
+Umbriel Shaders (`barrulus/umbriel-shaders`) in Noctalia to use their bar
+widgets. Plugin activation, shader downloads and selections stay local.
+Umbriel loads `~/.config/umbriel/noctalia-shaders.toml` when present.
+
 ## Per-machine values
 
 For manual Night Light location settings, copy

@@ -434,7 +434,7 @@ capsule            = false
 # capsule_border   = "outline_variant"      # uncomment for a border on all widgets
 # capsule_border_width = 1.0        # outline thickness in pixels (0-8); needs capsule_border
 
-start  = ["launcher", "wallpaper", "workspaces", "media"]
+start  = ["launcher", "wallpaper", "workspaces", "noctalia/umbriel-companion:bar", "barrulus/umbriel-shaders:shaders-bar", "media"]
 center = ["clock", "control-center"]
 end    = ["tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "session"]
 
