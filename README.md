@@ -96,6 +96,27 @@ Applications:
 - [`apps/umbriel-shortcuts/`](apps/umbriel-shortcuts/) - the GTK 4 shortcut
   viewer. Reads groups and descriptions from the config each time it opens.
 
+## Wayland locking and laptop lids
+
+Press **Super+Ctrl+L** to lock immediately. Noctalia locks after 10 minutes
+of idle time and turns displays off after 11 minutes. Caffeine pauses
+these timers.
+
+To also ignore lid closes while Caffeine is on, enable the optional user
+service after installing the Wayland role. The installer links the helper
+and unit without enabling them.
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now noctalia-lid.service
+systemctl --user status noctalia-lid.service
+```
+
+With Caffeine off, systemd-logind handles the lid. To suspend on battery
+and ignore lid closes on AC or while docked, check the host's logind
+settings for `HandleLidSwitch=suspend`, `HandleLidSwitchExternalPower=ignore`
+and `HandleLidSwitchDocked=ignore`. Dotfiles leave these settings alone.
+
 ## Per-machine values
 
 For manual Night Light location settings, copy

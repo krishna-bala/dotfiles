@@ -122,6 +122,7 @@ options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
 "Mod+Shift+9" = "window-move-to-workspace --index 9"  # Send to workspace
 
 ## Session
+"Mod+Ctrl+L" = { action = "spawn noctalia msg session lock", repeat = false }  # Lock screen
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }  # Toggle shortcut inhibition
 "Mod+Escape" = "session-quit"  # Quit Umbriel
 

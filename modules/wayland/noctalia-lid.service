@@ -1,0 +1,14 @@
+[Unit]
+Description=Ignore lid close while Noctalia Caffeine is on
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+ExecStart=/usr/bin/python3 -IB %h/.local/bin/noctalia-lid
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=graphical-session.target

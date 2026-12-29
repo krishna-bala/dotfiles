@@ -16,3 +16,5 @@
     ~/.local/bin/umbriel-tab-nav: bin/umbriel-tab-nav
     ~/.local/bin/screenrec: bin/screenrec
     ~/.local/bin/umbriel-shortcuts: ../../apps/umbriel-shortcuts/umbriel-shortcuts
+    ~/.local/bin/noctalia-lid: bin/noctalia-lid
+    ~/.config/systemd/user/noctalia-lid.service: noctalia-lid.service
