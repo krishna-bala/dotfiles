@@ -1,0 +1,65 @@
+#!/usr/bin/python3 -I
+"""Follow Noctalia's coffee button without blocking explicit or critical sleep."""
+
+import os
+
+from gi.repository import Gio, GLib
+
+LOGIN = "org.freedesktop.login1"
+PATH = "/org/freedesktop/login1"
+MANAGER = LOGIN + ".Manager"
+
+
+def caffeine_active(locks):
+    return any(
+        what == "idle" and who == "noctalia" and why == "Caffeine"
+        and mode == "block" and uid == os.getuid()
+        for what, who, why, mode, uid, _pid in locks
+    )
+
+
+def main():
+    bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+    lid = None
+
+    def refresh(*_args):
+        nonlocal lid
+        try:
+            locks, = bus.call_sync(
+                LOGIN, PATH, MANAGER, "ListInhibitors", None,
+                GLib.VariantType.new("(a(ssssuu))"), Gio.DBusCallFlags.NONE, 3000,
+            ).unpack()
+            active = caffeine_active(locks)
+            if active and lid is None:
+                result, fds = bus.call_with_unix_fd_list_sync(
+                    LOGIN, PATH, MANAGER, "Inhibit",
+                    GLib.Variant("(ssss)", ("handle-lid-switch", "noctalia-lid",
+                                            "Noctalia Caffeine is enabled", "block")),
+                    GLib.VariantType.new("(h)"), Gio.DBusCallFlags.NONE, 3000, None,
+                )
+                lid = fds.get(result.unpack()[0])
+            elif not active and lid is not None:
+                os.close(lid)
+                lid = None
+        except (GLib.Error, OSError) as exc:
+            if lid is not None:
+                os.close(lid)
+                lid = None
+            print(f"Cannot follow Caffeine: {exc}", flush=True)
+        return GLib.SOURCE_CONTINUE
+
+    def changed(_conn, _sender, _path, _interface, _signal, data):
+        _, updated, invalidated = data.unpack()
+        if "BlockInhibited" in updated or "BlockInhibited" in invalidated:
+            refresh()
+
+    bus.signal_subscribe(LOGIN, "org.freedesktop.DBus.Properties", "PropertiesChanged",
+                         PATH, MANAGER, Gio.DBusSignalFlags.NONE, changed)
+    refresh()
+    # Reconcile after logind restarts or overlapping idle inhibitors.
+    GLib.timeout_add_seconds(15, refresh)
+    GLib.MainLoop().run()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,8 +1,14 @@
+[include.optional]
+# Noctalia's Shaders plugin keeps its selections and downloads local.
+files = ["noctalia-shaders.toml"]
+
 [general]
-autostart = ["noctalia"]
+autostart = ["noctalia", "protonvpn-app"]
 
 [appearance.blur]
-radius = 3
+radius = 8
+passes = 3
+optimized = false
 
 [input.keyboard]
 numlock_toggle = true
@@ -122,6 +128,7 @@ options = "caps:swapescape" # Caps Lock and Escape swapped, as on bspwm
 "Mod+Shift+9" = "window-move-to-workspace --index 9"  # Send to workspace
 
 ## Session
+"Mod+Ctrl+L" = { action = "spawn noctalia msg session lock", repeat = false }  # Lock screen
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }  # Toggle shortcut inhibition
 "Mod+Escape" = "session-quit"  # Quit Umbriel
 
@@ -183,19 +190,31 @@ action = "overview-open"
 corner_radius = 16 # 0 = square; 10 is the default
 border_width = 4   # outline around each window
 
-# Translucent apps, carried over from picom on bspwm (kitty 90%, Obsidian 85%).
+# Translucent apps use 80% opacity.
 # Blur behind them comes from the blur = true rule above.
 [[window_rule]]
 match.app_id = "^kitty$"
-opacity = 0.90
+opacity = 0.80
 
 [[window_rule]]
-match.app_id = "^obsidian$"
-opacity = 0.85
+match.app_id = "^brave-browser$"
+opacity = 0.80
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]luciole$"
+opacity = 0.80
+
+[[window_rule]]
+match.app_id = "^(md[.]obsidian[.])?[Oo]bsidian$"
+opacity = 0.80
+
+[[window_rule]]
+match.app_id = "^(proton-mail|Proton Mail|proton-pass|Proton Pass|proton[.]vpn[.]app[.]gtk|protonvpn-app)$"
+opacity = 0.80
 
 [[window_rule]]
 match.app_id = "^(com\\.anthropic\\.Claude|[Cc]hat[Gg][Pp][Tt]|com\\.openai\\..*)$"
-opacity = 0.90
+opacity = 0.80
 
 # Laptop screen: 1.25x, close to bspwm's Xft.dpi 124
 [output.eDP-1]
